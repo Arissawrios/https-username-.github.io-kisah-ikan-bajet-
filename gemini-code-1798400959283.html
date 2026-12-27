@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kejayaan Ikan Bajet — Kisah, Infografik &amp; Dokumentari</title>
+  <style>
+    :root {
+      --red: #D90429;
+      --red-dark: #A80320;
+      --black: #111111;
+      --charcoal: #1B1B1B;
+      --white: #FFFFFF;
+      --off-white: #F5F5F5;
+      --gray: #555555;
+      --border: #E2E2E2;
+      --radius: 14px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--white);
+      color: var(--black);
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: var(--black);
+      color: var(--white);
+      border-bottom: 3px solid var(--red);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 1.15rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .brand span {
+      color: var(--red);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--red);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 1px solid #444;
+      color: var(--white);
+      padding: 0.4rem 0.7rem;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, var(--black) 0%, #242424 100%);
+      color: var(--white);
+      padding: 4.5rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .kicker {
+      display: inline-block;
+      background-color: rgba(217, 4, 41, 0.2);
+      color: #FF758F;
+      border: 1px solid var(--red);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.3vw, 3.2rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      color: var(--red);
+    }
+
+    .hero p {
+      color: #DCDCDC;
+      font-size: 1.05rem;
+      margin-bottom: 1.8rem;
+      max-width: 580px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.35rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-red {
+      background-color: var(--red);
+      color: var(--white);
+    }
+
+    .btn-red:hover {
+      background-color: var(--red-dark);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--white);
+      border: 2px solid var(--white);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--white);
+      color: var(--black);
+    }
+
+    .hero-panel {
+      background-color: var(--charcoal);
+      border: 1px solid #333;
+      border-top: 5px solid var(--red);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-panel h3 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #FF758F;
+      margin-bottom: 1rem;
+    }
+
+    .metric-list {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .metric {
+      background: #121212;
+      border-left: 4px solid var(--red);
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--white);
+    }
+
+    .metric span {
+      font-size: 0.85rem;
+      color: #BBBBBB;
+    }
+
+    /* Sections */
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-head {
+      max-width: 700px;
+      margin: 0 auto 2.8rem;
+      text-align: center;
+    }
+
+    .section-head .eyebrow {
+      color: var(--red);
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.7rem, 3.2vw, 2.35rem);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-head p {
+      color: var(--gray);
+    }
+
+    /* About */
+    #about {
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.2rem;
+      align-items: start;
+    }
+
+    .story-card {
+      background: var(--off-white);
+      border-left: 5px solid var(--red);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+
+    .story-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .story-card p + p {
+      margin-top: 0.9rem;
+    }
+
+    .pull-quote {
+      background: var(--black);
+      color: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      border-bottom: 5px solid var(--red);
+    }
+
+    .pull-quote blockquote {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: #F2F2F2;
+      margin-bottom: 1rem;
+    }
+
+    .pull-quote cite {
+      font-style: normal;
+      font-size: 0.88rem;
+      color: #FF758F;
+      font-weight: 700;
+    }
+
+    /* Highlights */
+    #highlights {
+      background: var(--off-white);
+    }
+
+    .highlight-stack {
+      display: grid;
+      gap: 2.5rem;
+    }
+
+    .block-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .block-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 2px solid var(--black);
+    }
+
+    .block-header h3 {
+      font-size: 1.45rem;
+    }
+
+    .tag-red {
+      background: var(--red);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    /* Article Writeup */
+    .article-layout {
+      display: grid;
+      grid-template-columns: 1.6fr 0.9fr;
+      gap: 2rem;
+    }
+
+    .article-body p + p {
+      margin-top: 1rem;
+    }
+
+    .article-meta {
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin-bottom: 1rem;
+    }
+
+    .key-takeaways {
+      background: var(--off-white);
+      border-top: 4px solid var(--black);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+    }
+
+    .key-takeaways h4 {
+      color: var(--red);
+      margin-bottom: 0.75rem;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 0.6px;
+    }
+
+    .key-takeaways ul {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.93rem;
+    }
+
+    .key-takeaways li::before {
+      content: "▪ ";
+      color: var(--red);
+      font-weight: 900;
+    }
+
+    /* Infographic SVG & Bars */
+    .infographic-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .bar-list {
+      display: grid;
+      gap: 1.1rem;
+    }
+
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .bar-track {
+      height: 14px;
+      background: var(--off-white);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--red);
+      border-radius: 999px;
+    }
+
+    /* Video Section */
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .video-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--black);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 2px solid var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .video-frame iframe,
+    .video-frame video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-placeholder {
+      text-align: center;
+      color: var(--white);
+      padding: 1.5rem;
+    }
+
+    .video-placeholder p {
+      color: #CCCCCC;
+      font-size: 0.92rem;
+      margin-top: 0.5rem;
+    }
+
+    .video-controls {
+      background: var(--off-white);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      border-left: 4px solid var(--red);
+    }
+
+    .video-controls label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .video-controls input {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid #CCCCCC;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+      background: var(--white);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--black);
+      color: #CCCCCC;
+      padding: 3rem 0 1.8rem;
+      font-size: 0.92rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid #2A2A2A;
+    }
+
+    footer h4 {
+      color: var(--white);
+      margin-bottom: 0.7rem;
+    }
+
+    footer a:hover {
+      color: var(--red);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 1.3rem;
+      font-size: 0.84rem;
+      color: #888888;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .article-layout,
+      .infographic-grid,
+      .video-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--black);
+        flex-direction: column;
+        padding: 1rem 0 1.4rem;
+        border-bottom: 2px solid var(--red);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M54 32C46 20 31 15 16 24L6 18V46L16 40C31 49 46 44 54 32Z" fill="#D90429"/>
+          <circle cx="42" cy="29" r="3" fill="#FFFFFF"/>
+        </svg>
+        KISAH <span>IKAN BAJET</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#article-block">Artikel Kejayaan</a>
+        <a href="#infographic-block">Infografik</a>
+        <a href="#video-block">Video</a>
+        <a href="#footer">Footer</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <span class="kicker">Case Study &amp; Feature Writeup</span>
+        <h1>Bagaimana Model <span>Ikan Bajet</span> Menjadi Fenomena Komuniti</h1>
+        <p>
+          Sebuah penulisan khas yang meneliti perjalanan, strategi rantaian bekalan, impak sosial, serta data di sebalik kejayaan inisiatif Ikan Bajet.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.8rem;">
+          <a href="#article-block" class="btn btn-red">Baca Writeup Kejayaan</a>
+          <a href="#infographic-block" class="btn btn-outline">Lihat Infografik</a>
+        </div>
+      </div>
+
+      <div class="hero-panel">
+        <h3>Ringkasan Impak</h3>
+        <div class="metric-list">
+          <div class="metric">
+            <strong>30% – 45%</strong>
+            <span>Anggaran penjimatan kos lauk berbanding harga runcit puncak</span>
+          </div>
+          <div class="metric">
+            <strong>Volume Tinggi</strong>
+            <span>Margin kecil tetapi pusingan stok pantas &amp; kurang pembaziran</span>
+          </div>
+          <div class="metric">
+            <strong>Kepercayaan Lokal</strong>
+            <span>Komuniti berulang kerana ketelusan harga &amp; jadual tetap</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">About The Project</span>
+        <h2>Tentang Penulisan Ini</h2>
+        <p>Laman satu halaman ini dibina sebagai arkib cerita, analisis ringkas, infografik, dan rakaman video mengenai model bisnes Ikan Bajet.</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="story-card">
+          <h3>Latar Belakang</h3>
+          <p>
+            Dalam banyak komuniti, perbincangan tentang kos sara hidup sering tertumpu kepada masalah tanpa penyelesaian praktikal. Fenomena <strong>Ikan Bajet</strong> menarik perhatian kerana ia membuktikan bahawa inovasi perniagaan tidak semestinya bermula dengan teknologi mahal — kadangkala ia bermula dengan memendekkan rantaian tengah dan memahami psikologi pembeli harian.
+          </p>
+          <p>
+            Fokus writeup ini bukan untuk mempromosi jualan, sebaliknya mendokumentasikan faktor kejayaan, cabaran logistik, dan pelajaran yang boleh dijadikan rujukan.
+          </p>
+        </div>
+
+        <div class="pull-quote">
+          <blockquote>
+            “Kejayaan model bajet bukan sekadar memotong harga — ia tentang disiplin kuantiti, konsistensi kualiti, dan membina maruah pembeli.”
+          </blockquote>
+          <cite>— Catatan Editorial Projek Ikan Bajet</cite>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlights -->
+  <section id="highlights">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Highlights</span>
+        <h2>Writeup Kejayaan, Infografik &amp; Video</h2>
+        <p>Tiga komponen utama yang dirangkumkan dalam satu aliran bacaan.</p>
+      </div>
+
+      <div class="highlight-stack">
+
+        <!-- 1. Artikel / Writeup Kejayaan -->
+        <article class="block-card" id="article-block">
+          <div class="block-header">
+            <h3>Artikel: Anatomi Kejayaan Bisnes Ikan Bajet</h3>
+            <span class="tag-red">Writeup</span>
+          </div>
+          <div class="article-layout">
+            <div class="article-body">
+              <p class="article-meta">Kategori: Analisis Perniagaan Komuniti • Masa Bacaan: 3 minit</p>
+              <p>
+                Kejayaan inisiatif Ikan Bajet biasanya berpaksikan <strong>ketepatan masa dan kejelasan tawaran</strong>. Apabila pelanggan tahu bahawa pada waktu tertentu terdapat stok segar dengan harga tetap yang mudah difahami, geseran untuk membuat keputusan menjadi sangat rendah.
+              </p>
+              <p>
+                Dari sudut operasi, perniagaan ini mengelak perangkap stok lambat terjual dengan menyusun bungkusan siap siang mengikut keperluan isi rumah. Pendekatan ini bukan sahaja mempercepatkan barisan, malah mengurangkan sisa buangan yang sering memakan keuntungan penjual tradisional.
+              </p>
+              <p>
+                Namun, kejayaan jangka panjang tetap bergantung pada kawalan kualiti: harga murah hanya membina percubaan pertama, manakala kesegaran dan kejujuran timbangan menentukan sama ada komuniti akan terus menyokong.
+              </p>
+            </div>
+            <aside class="key-takeaways">
+              <h4>Teras Utama Kejayaan</h4>
+              <ul>
+                <li><strong>Rantaian lebih pendek:</strong> Mengurangkan lapisan orang tengah apabila memungkinkan.</li>
+                <li><strong>Pembungkusan berfokus:</strong> Memudahkan pelanggan bajet harian &amp; mingguan.</li>
+                <li><strong>Komunikasi konsisten:</strong> Kemaskini jadual dan ketersediaan secara jujur.</li>
+                <li><strong>Risiko yang diurus:</strong> Pusingan inventori pantas menjaga margin.</li>
+              </ul>
+            </aside>
+          </div>
+        </article>
+
+        <!-- 2. Infografik -->
+        <div class="block-card" id="infographic-block">
+          <div class="block-header">
+            <h3>Infografik: Dari Jeti Ke Meja Komuniti</h3>
+            <span class="tag-red">Infografik</span>
+          </div>
+
+          <div class="infographic-grid">
+            <!-- Inline SVG Infographic (Tiada risiko broken link) -->
+            <svg width="100%" viewBox="0 0 560 250" fill="none" role="img" aria-label="Infografik aliran model Ikan Bajet">
+              <rect width="560" height="250" rx="12" fill="#111111"/>
+              <text x="28" y="38" fill="#FFFFFF" font-size="15" font-weight="700">ALIRAN NILAI MODEL IKAN BAJET</text>
+
+              <rect x="28" y="68" width="150" height="135" rx="10" fill="#1E1E1E" stroke="#D90429" stroke-width="2"/>
+              <text x="44" y="102" fill="#FF758F" font-size="12" font-weight="700">01. SUMBER</text>
+              <text x="44" y="128" fill="#FFFFFF" font-size="14" font-weight="700">Bekalan Terus</text>
+              <text x="44" y="152" fill="#CCCCCC" font-size="11">Jadual tangkapan</text>
+              <text x="44" y="170" fill="#CCCCCC" font-size="11">&amp; kawalan suhu</text>
+
+              <path d="M188 135H208" stroke="#D90429" stroke-width="3" stroke-linecap="round"/>
+
+              <rect x="216" y="68" width="150" height="135" rx="10" fill="#1E1E1E" stroke="#FFFFFF" stroke-width="1.5"/>
+              <text x="232" y="102" fill="#FF758F" font-size="12" font-weight="700">02. PROSES</text>
+              <text x="232" y="128" fill="#FFFFFF" font-size="14" font-weight="700">Siap Siang &amp; Pek</text>
+              <text x="232" y="152" fill="#CCCCCC" font-size="11">Jimatkan masa</text>
+              <text x="232" y="170" fill="#CCCCCC" font-size="11">kurangkan sisa</text>
+
+              <path d="M376 135H396" stroke="#D90429" stroke-width="3" stroke-linecap="round"/>
+
+              <rect x="404" y="68" width="128" height="135" rx="10" fill="#D90429"/>
+              <text x="420" y="102" fill="#FFFFFF" font-size="12" font-weight="700">03. IMPAK</text>
+              <text x="420" y="128" fill="#FFFFFF" font-size="14" font-weight="700">Akses Mampu</text>
+              <text x="420" y="152" fill="#FFE5EA" font-size="11">Lauk berkhasiat</text>
+              <text x="420" y="170" fill="#FFE5EA" font-size="11">untuk komuniti</text>
+            </svg>
+
+            <div class="bar-list">
+              <div>
+                <div class="bar-label"><span>Kepantasan Pusingan Stok</span><span>90%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:90%;"></div></div>
+              </div>
+              <div>
+                <div class="bar-label"><span>Kefahaman Harga Oleh Pelanggan</span><span>95%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:95%;"></div></div>
+              </div>
+              <div>
+                <div class="bar-label"><span>Kebergantungan Pada Iklan Mahal</span><span>25%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:25%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Video -->
+        <div class="block-card" id="video-block">
+          <div class="block-header">
+            <h3>Video: Dokumentari &amp; Liputan Ringkas</h3>
+            <span class="tag-red">Video</span>
+          </div>
+
+          <div class="video-grid">
+            <div class="video-frame" id="videoFrame">
+              <!-- Jika ada fail mp4 dalam repo GitHub, tukar kepada <video src="liputan.mp4" controls></video> -->
+              <div class="video-placeholder">
+                <strong style="font-size:1.15rem;color:#FFFFFF;">Ruang Video Sedia Dimuatkan</strong>
+                <p>Tampal pautan YouTube di panel sebelah untuk pratonton segera, atau gantikan blok ini dengan &lt;iframe&gt; / &lt;video&gt; anda.</p>
+              </div>
+            </div>
+
+            <div class="video-controls">
+              <label for="ytInput">Pratonton Pantas Pautan YouTube</label>
+              <input id="ytInput" type="text" placeholder="https://youtu.be/... atau watch?v=..." />
+              <button class="btn btn-red" id="loadVideoBtn" type="button" style="width:100%;">Muat Video</button>
+              <p style="font-size:0.8rem;color:var(--gray);margin-top:0.8rem;">
+                Untuk terbitan kekal di GitHub Pages, lebih baik tampal terus <code>&lt;iframe&gt;</code> atau fail <code>.mp4</code> dalam kod supaya pelawat tidak perlu memasukkan pautan.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Kisah Ikan Bajet</h4>
+          <p>Laman penulisan satu halaman bertemakan merah, putih, dan hitam untuk dokumentasi artikel, infografik, dan video.</p>
+        </div>
+        <div>
+          <h4>Navigasi</h4>
+          <p><a href="#home">Utama</a></p>
+          <p><a href="#about">About</a></p>
+          <p><a href="#article-block">Artikel Kejayaan</a></p>
+          <p><a href="#infographic-block">Infografik</a></p>
+          <p><a href="#video-block">Video</a></p>
+        </div>
+        <div>
+          <h4>Nota &amp; Kredit</h4>
+          <p>Sumber data: Ringkasan ilustrasi editorial.</p>
+          <p>Tujuan: Pendidikan &amp; penceritaan.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Kisah Ikan Bajet. Dibina untuk tujuan dokumentasi &amp; pendidikan.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // Pratonton pantas YouTube (untuk semakan sebelum hardcode iframe)
+    const loadBtn = document.getElementById('loadVideoBtn');
+    const ytInput = document.getElementById('ytInput');
+    const videoFrame = document.getElementById('videoFrame');
+
+    function extractYouTubeId(url) {
+      const match = url.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{6,})/);
+      return match ? match[1] : null;
+    }
+
+    loadBtn.addEventListener('click', () => {
+      const id = extractYouTubeId(ytInput.value.trim());
+      if (!id) {
+        alert('Masukkan pautan YouTube yang sah (contoh: https://youtu.be/xxxx).');
+        return;
+      }
+      videoFrame.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}" title="Video Ikan Bajet" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    });
+  </script>
+</body>
+</html>
